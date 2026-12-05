@@ -221,10 +221,17 @@ function logout() {
 $('#login-form').addEventListener('submit', async e => {
   e.preventDefault();
 
+  const button = e.currentTarget.querySelector('button[type="submit"]');
+  const originalHTML = button.innerHTML;
+
   const email = $('#login-email').value.trim();
   const password = $('#login-password').value;
 
   try {
+    // Show loading state
+    button.disabled = true;
+    button.innerHTML = 'Logging in...';
+
     const data = await apiRequest('/auth/login', {
       method: 'POST',
       body: JSON.stringify({ email, password })
@@ -240,6 +247,11 @@ $('#login-form').addEventListener('submit', async e => {
 
   } catch (error) {
     toast(error.message);
+
+  } finally {
+    // Restore button
+    button.disabled = false;
+    button.innerHTML = originalHTML;
   }
 });
 
@@ -747,11 +759,35 @@ if (sampleButton) {
   });
 }
 
-$('#transfer-form').addEventListener('submit', e => {
+$('#transfer-form').addEventListener('submit', async e => {
   e.preventDefault();
-  openTransferModal();
+
+  const button = e.currentTarget.querySelector('button[type="submit"]');
+  const originalHTML = button.innerHTML;
+
+  try {
+    // Show loading state
+    button.disabled = true;
+    button.innerHTML = 'Processing...';
+
+    // Allow the browser to display the loading message
+    await new Promise(resolve => setTimeout(resolve, 250));
+
+    // Open transfer confirmation modal
+    openTransferModal();
+
+  } catch (error) {
+    console.error('Transfer error:', error);
+    toast('Something went wrong. Please try again.');
+
+  } finally {
+    // Restore button
+    button.disabled = false;
+    button.innerHTML = originalHTML;
+  }
 });
 
+// Confirm transfer button
 $('#confirm-transfer').addEventListener('click', completeTransfer);
 
 $('#close-modal').addEventListener('click', () => {
