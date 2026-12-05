@@ -529,6 +529,7 @@ async function completeTransfer() {
 
   const button = $('#confirm-transfer');
   button.disabled = true;
+  button.html = 'please wait.......'
 
   try {
     const data = await apiRequest('/wallet/transfer', {
