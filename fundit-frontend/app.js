@@ -57,6 +57,7 @@ async function apiRequest(endpoint, options = {}) {
     if (response.status === 401) {
       localStorage.removeItem('funditToken');
     }
+
     throw new Error(data.message || 'Request failed.');
   }
 
@@ -246,13 +247,19 @@ $('#login-form').addEventListener('submit', async e => {
 // REGISTRATION
 // ==========================================
 
-$('#register-form').addEventListener('submit', async e => {
+$('#register-form').addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const name = $('#register-name').value.trim();
   const email = $('#register-email').value.trim();
   const phone = $('#register-phone').value.trim();
   const password = $('#register-password').value;
+
+  const button = e.currentTarget.querySelector('button[type="submit"]');
+  const originalHTML = button.innerHTML;
+
+  button.disabled = true;
+  button.innerHTML = 'Creating account...';
 
   try {
     const data = await apiRequest('/auth/register', {
@@ -270,6 +277,10 @@ $('#register-form').addEventListener('submit', async e => {
 
   } catch (error) {
     toast(error.message);
+
+  } finally {
+    button.disabled = false;
+    button.innerHTML = originalHTML;
   }
 });
 
@@ -831,36 +842,3 @@ document.addEventListener('click', function (event) {
   }
 });
 
-// Global form loading
-document.addEventListener('submit', function (event) {
-  const form = event.target;
-
-  if (!(form instanceof HTMLFormElement)) return;
-
-  const button = form.querySelector(
-    'button[type="submit"], button:not([type])'
-  );
-
-  if (!button || button.dataset.processing === 'true') return;
-
-  const originalHTML = button.innerHTML;
-
-  button.dataset.processing = 'true';
-  button.disabled = true;
-
-  button.innerHTML = `
-    <span class="fundit-spinner"></span>
-    Processing...
-  `;
-
-  // Restore if the form does not navigate away.
-  // Your existing submit handler/API code remains responsible
-  // for completing the request and handling the result.
-  setTimeout(() => {
-    if (button.dataset.processing === 'true') {
-      button.innerHTML = originalHTML;
-      button.disabled = false;
-      delete button.dataset.processing;
-    }
-  }, 30000);
-});
