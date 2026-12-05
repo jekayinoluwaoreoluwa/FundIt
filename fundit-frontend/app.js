@@ -2,7 +2,7 @@
 // FUNDIT FRONTEND - BACKEND INTEGRATION
 // ==========================================
 
-const API = 'https://fundit-backend-k65e.onrender.com';
+const API = 'https://fundit-backend-k65e.onrender.com/api';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
