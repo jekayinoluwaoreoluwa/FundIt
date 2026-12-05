@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#092b72">
+  <title>FundIt — Your money, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.6.0/fonts/remixicon.css" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Public welcome / authentication -->
+  <main id="auth-screen" class="auth-screen">
+    <section class="auth-visual">
+      <a class="brand brand-light" href="#" aria-label="FundIt home"><span
+          class="brand-mark">F</span><span>FundIt</span></a>
+      <div class="auth-visual-copy">
+        <span class="eyebrow"> YOUR MONEY, MADE SIMPLE</span>
+        <h1>Bank smarter.<br><em>Live better.</em></h1>
+        <p>Send, receive and keep track of your money with a simple, secure demo banking experience.</p>
+        <div class="visual-pills"><span><i data-lucide="shield-check"></i> Secure demo</span><span><i
+              data-lucide="zap"></i> Fast transfers</span></div>
+      </div>
+      <div class="visual-card">
+        <div class="visual-card-top"><span>FUNDIT WALLET</span><i data-lucide="contactless"></i></div>
+        <div class="visual-card-balance">₦250,750<span>.00</span></div>
+        <div class="visual-card-bottom"><span>OREOLUWA</span><span>•••• 4589</span></div>
+      </div>
+      <div class="visual-orb orb-one"></div>
+      <div class="visual-orb orb-two"></div>
+      <small class="visual-note">#Illustrative demo balance</small>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-mobile-brand"><a class="brand" href="#"><span class="brand-mark">F</span><span>FundIt</span></a>
+      </div>
+      <div class="auth-box">
+        <div class="auth-tabs"><button class="auth-tab active" data-auth="login">Log in</button><button class="auth-tab"
+            data-auth="register">Create account</button></div>
+        <div id="login-form-wrap">
+          <span class="eyebrow blue-eyebrow">WELCOME BACK</span>
+          <h2>Good to see you.</h2>
+          <p class="muted">Log in to continue to your FundIt demo account.</p>
+          <form id="login-form" class="form-stack">
+            <label>Email address<input id="login-email" type="email" placeholder="you@example.com" autocomplete="email"
+                required></label>
+            <label>Password<div class="password-field">
+                <input type="password" id="login-password" name="password" placeholder="Enter your password" required>
+
+                <button type="button" class="password-toggle" data-target="login-password" aria-label="Show password">
+                  <i class="ri-eye-line"></i>
+                </button>
+              </div></label>
+            <button class="text-link align-right" type="button" id="forgot-demo">Forgot password?</button>
+            <button class="btn btn-primary btn-full" type="submit">Log in <i data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="auth-switch">New to FundIt? <button class="text-link" data-switch="register">Create an
+              account</button></p>
+
+        </div>
+        <div id="register-form-wrap" class="hidden">
+          <span class="eyebrow blue-eyebrow">GET STARTED</span>
+          <h2>Create your account.</h2>
+          <p class="muted">A few details and your wallet is ready.</p>
+          <form id="register-form" class="form-stack">
+            <label>Full name<input id="register-name" type="text" placeholder="e.g. Jekayinoluwa Oreoluwa"
+                autocomplete="name" required></label>
+            <label>Email address<input id="register-email" type="email" placeholder="you@example.com"
+                autocomplete="email" required></label>
+            <label>Phone number<input id="register-phone" type="tel" placeholder="Your Phone Number" autocomplete="tel"
+                required></label>
+            <label>
+              <div class="password-field">
+                <input type="password" id="signup-password" name="password" placeholder="Create your password" required>
+
+                <button type="button" class="password-toggle" data-target="signup-password">
+                  <i class="ri-eye-line"></i>
+                </button>
+              </div>
+            </label>
+            <button class="btn btn-primary btn-full" type="submit">Create demo account <i
+                data-lucide="arrow-right"></i></button>
+          </form>
+          <p class="auth-switch">Already registered? <button class="text-link" data-switch="login">Log in</button></p>
+        </div>
+      </div>
+      <footer class="auth-footer">© 2026 FundIt.</footer>
+    </section>
+  </main>
+
+  <!-- Authenticated app -->
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand-light sidebar-brand" href="#"><span class="brand-mark">F</span><span>FundIt</span></a>
+      <div class="sidebar-label">MENU</div>
+      <nav class="side-nav">
+        <button class="nav-item active" data-page="dashboard"><i data-lucide="layout-dashboard"></i>Dashboard</button>
+        <button class="nav-item" data-page="send"><i data-lucide="send"></i>Send money</button>
+        <button class="nav-item" data-page="receive"><i data-lucide="download"></i>Receive money</button>
+        <button class="nav-item" data-page="transactions"><i data-lucide="arrow-left-right"></i>Transactions</button>
+        <button class="nav-item" data-page="bvn"><i data-lucide="badge-check"></i>BVN verification <span
+            class="nav-tag">Simulated</span></button>
+        <button class="nav-item" data-page="profile"><i data-lucide="user-round"></i>Profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon"><i data-lucide="headphones"></i></div><strong>Need a hand?</strong>
+          <p>support coming soon!</p>
+        </div>
+        <button class="nav-item logout-btn" id="logout-btn"><i data-lucide="log-out"></i>Log out</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobile-menu" aria-label="Open menu"><i
+            data-lucide="menu"></i></button>
+        <div class="breadcrumb">Personal banking <span>/</span> <strong id="breadcrumb-page">Dashboard</strong></div>
+        <div class="topbar-actions"><span class="demo-chip"></span><button class="icon-button notification-button"
+            aria-label="Notifications"><i data-lucide="bell"></i><b></b></button><button class="user-menu"
+            data-page="profile"><span class="avatar" id="top-avatar">JO</span><span class="user-menu-name"
+              id="top-name">Jekayinoluwa Oreoluwa</span><i data-lucide="chevron-down"></i></button></div>
+      </header>
+
+      <main class="content">
+        <!-- Dashboard -->
+        <section class="page active" id="page-dashboard">
+          <div class="page-heading">
+            <div><span class="eyebrow blue-eyebrow">YOUR FINANCIAL SPACE</span>
+              <h1>Welcome, <span id="greeting-name">Oreoluwa</span> <span class="wave">✦</span></h1>
+            </div>
+            <div class="date-label"><i data-lucide="calendar-days"></i><span id="today-date"></span></div>
+          </div>
+          <div class="balance-grid">
+            <article class="balance-card">
+              <div class="card-label light-label">Available balance <button class="balance-eye" id="toggle-balance"
+                  aria-label="Hide balance"><i data-lucide="eye"></i></button></div>
+              <div class="balance-amount" id="balance-value">₦250,750.00</div>
+              <div class="balance-card-bottom"><span><i data-lucide="shield-check"></i></span><span>•••• <b
+                    id="account-last4">4589</b></span></div>
+              <div class="balance-glow"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green"><i data-lucide="arrow-down-left"></i></div><span class="card-label">Total
+                received</span><strong id="total-received">₦520,000</strong><small>Across all transactions</small>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon purple"><i data-lucide="arrow-up-right"></i></div><span class="card-label">Total
+                sent</span><strong id="total-sent">₦270,000</strong><small>Across all transactions</small>
+            </article>
+          </div>
+          <section class="quick-section">
+            <div class="section-heading">
+              <div>
+                <h2>Quick actions</h2>
+                <p class="muted">What would you like to do?</p>
+              </div>
+            </div>
+            <div class="quick-grid">
+              <button class="quick-action" data-page="send"><span class="quick-icon"><i
+                    data-lucide="send"></i></span><strong>Send money</strong><small>Transfer to a user</small></button>
+              <button class="quick-action" data-page="receive"><span class="quick-icon"><i
+                    data-lucide="download"></i></span><strong>Receive money</strong><small>Share account
+                  details</small></button>
+              <button class="quick-action" data-action="add-money"><span class="quick-icon"><i
+                    data-lucide="plus"></i></span><strong>Add money</strong><small>Top up wallet</small></button>
+              <button class="quick-action" data-action="withdraw"><span class="quick-icon"><i
+                    data-lucide="wallet"></i></span><strong>Withdraw</strong><small> withdraw Your
+                  Money</small></button>
+            </div>
+          </section>
+          <div class="dashboard-lower">
+            <section class="panel transactions-panel">
+              <div class="section-heading">
+                <div>
+                  <h2>Recent transactions</h2>
+                  <p class="muted">Your latest activity</p>
+                </div><button class="text-link" data-page="transactions">View all <i
+                    data-lucide="arrow-up-right"></i></button>
+              </div>
+              <div id="recent-list" class="transaction-list"></div>
+            </section>
+            <section class="account-panel">
+              <div class="section-heading">
+                <div>
+                  <h2>Account details</h2>
+                  <p class="muted">Your FundIt account</p>
+                </div><span class="verified-pill"><i data-lucide="check-circle-2"></i> </span>
+              </div>
+              <div class="account-detail"><span>Account name</span><strong id="account-name">Jekayinoluwa
+                  Oreoluwa</strong></div>
+              <div class="account-detail"><span>Account number</span><strong class="copy-row"><b
+                    id="account-number">5627657839</b><button class="icon-button small" data-copy="account"><i
+                      data-lucide="copy"></i></button></strong></div>
+              <div class="account-detail"><span>Bank</span><strong>FundIt Demo Bank</strong></div>
+              <div class="account-detail"><span>BVN status</span><strong id="bvn-status-inline"
+                  class="status-pending">Not verified</strong></div><button class="btn btn-outline btn-full"
+                data-page="profile">Manage profile</button>
+            </section>
+          </div>
+          <div class="safety-note"><i data-lucide="info"></i><span></span></div>
+        </section>
+
+        <!-- Send -->
+        <section class="page" id="page-send">
+          <div class="page-heading">
+            <div><span class="eyebrow blue-eyebrow">TRANSFER MONEY</span>
+              <h1>Send money</h1>
+              <p class="muted">Transfer demo funds to another FundIt demo user.</p>
+            </div>
+          </div>
+          <div class="two-column-layout">
+            <section class="panel form-panel">
+              <div class="step-row"><span class="step active">1 <small>Recipient</small></span><i></i><span
+                  class="step active">2 <small>Amount</small></span><i></i><span class="step">3
+                  <small>Confirm</small></span></div>
+              <form id="transfer-form" class="form-stack">
+                <label>Recipient account number<div class="input-with-action"><input id="recipient-account"
+                      inputmode="numeric" maxlength="10" placeholder="Enter 10-digit demo account number"
+                      required><button class="icon-button" type="button" id="lookup-recipient"
+                      aria-label="Find recipient"><i data-lucide="search"></i></button></div></label>
+                <div id="recipient-result" class="recipient-result hidden"><span class="avatar">JO</span>
+                  <div><strong id="recipient-name">Boluwatife Jekayinoluwa</strong><small>FundIt Demo Bank</small></div>
+                  <i data-lucide="check-circle-2"></i>
+                </div>
+                <label>Amount<input id="transfer-amount" type="number" min="1" step="0.01" placeholder="₦ 0.00"
+                    required></label>
+                <label>Description <span class="optional">(optional)</span><input id="transfer-note" maxlength="60"
+                    placeholder="What's this transfer for?"></label>
+                <div class="transfer-summary"><span>Transfer fee</span><strong>₦0.00</strong><span>Estimated
+                    arrival</span><strong>Instant (simulated)</strong></div>
+                <button class="btn btn-primary btn-full" type="submit">Continue to confirmation <i
+                    data-lucide="arrow-right"></i></button>
+              </form>
+            </section>
+            <aside class="tip-panel">
+              <div class="tip-icon"><i data-lucide="lightbulb"></i></div>
+              <h3>Before you send</h3>
+              <ul>
+                <li>Double-check the recipient's account number.</li>
+                <li>Confirm the displayed name is correct.</li>
+                <li>Only use between Fundit users.</li>
+              </ul>
+
+        </section>
+
+        <!-- Receive -->
+        <section class="page" id="page-receive">
+          <div class="page-heading">
+            <div><span class="eyebrow blue-eyebrow">GET PAID</span>
+              <h1>Receive money</h1>
+              <p class="muted">Share your account details with another FundIt user.</p>
+            </div>
+          </div>
+          <div class="receive-wrap panel">
+            <div class="receive-illustration">
+              <div class="receive-orbit"><i data-lucide="arrow-down-left"></i></div><span
+                class="brand-mark">F</span><span>FUNDIT DEMO BANK</span>
+            </div>
+            <div class="receive-details"><span class="eyebrow blue-eyebrow">YOUR ACCOUNT DETAILS</span>
+              <h2 id="receive-name">Jekayinoluwa Oreoluwa</h2>
+              <p class="muted">Share these details to receive transfers.</p>
+              <div class="receive-account">
+                <div><small>Account number</small><strong id="receive-account-number">5627657839</strong></div><button
+                  class="btn btn-outline" data-copy="account"><i data-lucide="copy"></i> Copy</button>
+              </div>
+              <div class="receive-account">
+                <div><small>Bank name</small><strong>FundIt Demo Bank</strong></div><button class="btn btn-outline"
+                  data-copy="bank"><i data-lucide="copy"></i> Copy</button>
+              </div>
+              <div class="safety-note"><i data-lucide="info"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transactions -->
+        <section class="page" id="page-transactions">
+          <div class="page-heading">
+            <div><span class="eyebrow blue-eyebrow">YOUR ACTIVITY</span>
+              <h1>Transactions</h1>
+              <p class="muted">Review money moving in and out of your wallet.</p>
+            </div><button class="btn btn-outline" id="export-transactions"><i data-lucide="download"></i> Export
+              CSV</button>
+          </div>
+          <section class="panel table-panel">
+            <div class="table-toolbar">
+              <div class="filter-tabs"><button class="filter-tab active" data-filter="all">All</button><button
+                  class="filter-tab" data-filter="received">Received</button><button class="filter-tab"
+                  data-filter="sent">Sent</button><button class="filter-tab" data-filter="other">Other</button></div>
+              <div class="search-box"><i data-lucide="search"></i><input id="transaction-search"
+                  placeholder="Search transactions..."></div>
+            </div>
+            <div class="transaction-table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Transaction</th>
+                    <th>Date</th>
+                    <th>Reference</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="transaction-table"></tbody>
+              </table>
+            </div>
+            <div id="empty-transactions" class="empty-state hidden"><i data-lucide="receipt"></i><strong>No transactions
+                found</strong><span>Try another filter or make a demo transfer.</span></div>
+          </section>
+        </section>
+
+        <!-- BVN -->
+        <section class="page" id="page-bvn">
+          <div class="page-heading">
+            <div><span class="eyebrow blue-eyebrow">ACCOUNT IDENTITY</span>
+              <h1>BVN verification</h1>
+              <p class="muted">Explore a simulated verification.</p>
+            </div>
+          </div>
+          <div class="bvn-layout">
+            <section class="panel bvn-panel">
+              <div class="bvn-badge"><i data-lucide="shield-check"></i></div>
+              <h2>Verify your profile</h2>
+              <p class="muted">Enter an invented 11-digit number to preview the verification experience. Never enter
+                your real BVN here.</p>
+              <form id="bvn-form" class="form-stack"><label> demo BVN<input id="bvn-input" inputmode="numeric"
+                    maxlength="11" placeholder="e.g. 12345678901" required></label><button
+                  class="btn btn-primary btn-full" type="submit">Simulate verification <i
+                    data-lucide="arrow-right"></i></button></form>
+              <div id="bvn-result" class="bvn-result hidden"></div>
+              <div class="safety-note"><i data-lucide="alert-triangle"></i><span>FundIt is not connected to NIBSS or any
+                  identity provider. This does not verify a real identity.</span></div>
+            </section>
+            <aside class="tip-panel">
+              <h3>Why is this a demo?</h3>
+              <ul>
+                <li>No real BVN is requested or checked.</li>
+                <li>Any 11-digit fictional input is used only to demonstrate the interface.</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        <!-- Profile -->
+        <section class="page" id="page-profile">
+          <div class="page-heading">
+            <div><span class="eyebrow blue-eyebrow">ACCOUNT SETTINGS</span>
+              <h1>My profile</h1>
+              <p class="muted">Manage your personal demo account information.</p>
+            </div>
+          </div>
+          <div class="profile-layout">
+            <section class="panel profile-card">
+              <div class="profile-cover"></div>
+              <div class="profile-main"><span class="profile-avatar" id="profile-avatar">JD</span>
+                <h2 id="profile-name">Jekayinoluwa Oreoluwa</h2>
+                <p class="muted" id="profile-email">oreoluwa@example.com</p><span class="verified-pill"><i
+                    data-lucide="check-circle-2"></i></span>
+              </div>
+              <div class="profile-info">
+                <div><small>Phone number</small><strong id="profile-phone">080 0000 0000</strong></div>
+                <div><small>Account number</small><strong id="profile-account">5627657839</strong></div>
+                <div><small>Bank</small><strong>FundIt Demo Bank</strong></div>
+                <div><small>BVN status</small><strong id="profile-bvn">Not verified</strong></div>
+              </div>
+            </section>
+            <section class="panel edit-panel">
+              <h2>Personal information</h2>
+              <p class="muted">Update the display name and phone number used in this demo.</p>
+              <form id="profile-form" class="form-stack"><label>Full name<input id="edit-name"
+                    required></label><label>Phone number<input id="edit-phone" required></label><button
+                  class="btn btn-primary" type="submit">Save changes</button></form>
+              <div class="danger-zone">
+                <div>
+                  <p class="muted">Sign out .</p>
+                </div><button class="btn btn-danger" id="profile-logout">Log out</button>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+      <nav class="mobile-bottom-nav"><button class="mobile-nav-item active" data-page="dashboard"><i
+            data-lucide="house"></i><span>Home</span></button><button class="mobile-nav-item"
+          data-page="transactions"><i data-lucide="arrow-left-right"></i><span>Activity</span></button><button
+          class="mobile-nav-item" data-page="send"><i data-lucide="send"></i><span>Send</span></button><button
+          class="mobile-nav-item" data-page="profile"><i data-lucide="user-round"></i><span>Profile</span></button>
+      </nav>
+    </div>
+  </div>
+
+  <div id="confirm-modal" class="modal-backdrop hidden">
+    <div class="modal"><button class="icon-button modal-close" id="close-modal" aria-label="Close"><i
+          data-lucide="x"></i></button><span class="modal-icon"><i data-lucide="shield-check"></i></span><span
+        class="eyebrow blue-eyebrow">CONFIRM TRANSFER</span>
+      <h2>Review your transfer</h2>
+      <div class="modal-amount" id="modal-amount">₦0.00</div>
+      <div class="modal-detail"><span>Recipient</span><strong id="modal-recipient">Boluwatife Jekayinoluwa</strong>
+      </div>
+      <div class="modal-detail"><span>Account number</span><strong id="modal-account">0987654321</strong></div>
+      <div class="modal-detail"><span>Description</span><strong id="modal-note">Personal</strong></div>
+      <p class="modal-disclaimer"></p><button class="btn btn-primary btn-full" id="confirm-transfer">Confirm
+        transfer</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
